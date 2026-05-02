@@ -266,6 +266,9 @@ if df is not None:
     
     # Display filter status
     if st.session_state.filters_applied:
+        if len(filtered_df) == 0:
+            st.error("⚠️ No matching records found with the selected filters. Please adjust your filters and try again.")
+            st.stop()
         st.success(f"✅ Filters applied! Showing {len(filtered_df):,} out of {len(df_cleaned):,} cleaned records")
     else:
         st.info("ℹ️ Showing all cleaned records. Use filters in the sidebar to narrow down the data.")
