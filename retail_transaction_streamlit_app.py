@@ -211,6 +211,10 @@ if df is not None:
         with col4:
             st.write(f"**Empty Categories:** {cleaning_stats['empty_categories']:,}")
     
+    if df_cleaned.empty:
+        st.error("⚠️ No valid data remaining after cleaning. Please check your CSV file for valid dates and amounts.")
+        st.stop()
+    
     # Sidebar filters
     st.sidebar.markdown("---")
     st.sidebar.markdown("## 🎛️ Filters")
